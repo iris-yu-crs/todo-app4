@@ -1,0 +1,8 @@
+.button {
+  flex: 0 0 auto;
+  padding: var(--space-8) var(--space-12);
+  border: 1px solid var(--color-border-input);
+  border-radius: 0.5rem;
+  color: var(--color-text);
+  background: var(--color-page);
+}

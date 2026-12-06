@@ -1,12 +1,15 @@
 import { useDeleteConfirmation } from '../../hooks/useDeleteConfirmation'
+import { useTheme } from '../../hooks/useTheme'
 import { useTodos } from '../../hooks/useTodos'
 import { Modal } from '../Modal/Modal'
 import { TodoFilters } from '../TodoFilters/TodoFilters'
 import { TodoForm } from '../TodoForm/TodoForm'
 import { TodoList } from '../TodoList/TodoList'
+import { ThemeToggle } from '../ThemeToggle/ThemeToggle'
 import styles from './TodoApp.module.css'
 
 export function TodoApp() {
+  const { theme, toggleTheme } = useTheme()
   const {
     text,
     setText,
@@ -24,7 +27,10 @@ export function TodoApp() {
   return (
     <main className={styles.app}>
       <section className={styles.card} aria-labelledby="todo-title">
-        <h1 id="todo-title" lang="en">Todo App</h1>
+        <header className={styles.header}>
+          <h1 id="todo-title" lang="en">Todo App</h1>
+          <ThemeToggle theme={theme} onToggle={toggleTheme} />
+        </header>
         <TodoForm
           text={text}
           inputRef={inputRef}
