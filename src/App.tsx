@@ -1,5 +1,7 @@
+import { TodoApp } from './components/TodoApp/TodoApp'
+
 function App() {
-  return <main>Todo App</main>
+  return <TodoApp />
 }
 
 export default App

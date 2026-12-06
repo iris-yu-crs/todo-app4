@@ -1,5 +1,16 @@
 # React + TypeScript + Vite
 
+## Testing
+
+Run `npm test` to execute the component and interaction tests.
+
+## Styles
+
+Component styles use CSS Modules. Shared colors and spacing are defined in
+[`src/styles/tokens.css`](./src/styles/tokens.css); use these variables in
+component styles, use `rem` for dimensions (except borders), and write
+responsive styles mobile-first with `min-width` media queries.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

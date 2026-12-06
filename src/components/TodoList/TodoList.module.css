@@ -1,0 +1,54 @@
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  min-height: 3.25rem;
+  padding: var(--space-8) 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.list li label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+
+.list li label input {
+  width: 1.0625rem;
+  height: 1.0625rem;
+  flex: 0 0 auto;
+}
+
+.list li label span {
+  overflow-wrap: anywhere;
+}
+
+.list li.completed label span {
+  color: var(--color-text-completed);
+  text-decoration: line-through;
+}
+
+.deleteButton {
+  flex: 0 0 auto;
+  padding: var(--space-7) var(--space-10);
+  border: 0;
+  border-radius: 0.5rem;
+  color: var(--color-danger);
+  background: var(--color-danger-surface);
+}
+
+.emptyState {
+  margin: var(--space-24) 0 var(--space-8);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
