@@ -1,86 +1,40 @@
-# React + TypeScript + Vite
+# Todo App
 
-## Testing
+使用 React、TypeScript 與 Vite 建立的待辦事項管理 App。
 
-Run `npm test` to execute the component and interaction tests.
+## 功能
 
-## Styles
+- 新增待辦事項
+- 勾選或取消勾選，切換完成狀態
+- 依全部、未完成或已完成篩選待辦事項
+- 顯示目前篩選結果數量與未完成項目數量
+- 刪除前先確認
 
-Component styles use CSS Modules. Shared colors and spacing are defined in
-[`src/styles/tokens.css`](./src/styles/tokens.css); use these variables in
-component styles, use `rem` for dimensions (except borders), and write
-responsive styles mobile-first with `min-width` media queries.
+目前待辦資料只保存在頁面執行期間；重新整理後，資料會重置。
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 開始使用
 
-Currently, two official plugins are available:
+需要先安裝 Node.js，接著在專案根目錄執行：
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Vite 啟動後，依終端機顯示的網址在瀏覽器開啟 App。
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 其他指令
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm test       # 執行測試
+npm run lint   # 檢查程式碼
+npm run build  # 執行 TypeScript 檢查並建立正式版
+npm run preview # 預覽正式版建置結果
 ```
+
+## 專案結構
+
+- `src/components/`：待辦清單、表單、篩選器、彈出視窗與 App 元件
+- `src/hooks/`：待辦事項與刪除確認的狀態邏輯
+- `src/types/`：待辦事項與篩選器的 TypeScript 型別
+- `src/styles/`：共用樣式 token
